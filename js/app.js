@@ -499,10 +499,8 @@ function formView() {
           <label for="obs">Observaciones</label>
           <textarea id="obs" maxlength="400" placeholder="Opcional">${esc(d.observaciones)}</textarea>
         </div>
+        <button class="btn" data-act="guardar" type="button">Guardar inspección</button>
       </section>
-    </div>
-    <div class="footer">
-      <button class="btn" data-act="guardar" type="button">Guardar inspección</button>
     </div>
     ${optionsFab({ form: true })}
   </div>`);
@@ -767,6 +765,16 @@ function setupView() {
         <p class="sub">Se guarda en el celular y se sube solo cuando hay señal.</p>
         <button class="btn" data-act="sync-now" type="button">Enviar pendientes</button>
       </section>
+      <section class="card">
+        <h2>Actualizar app</h2>
+        <p class="sub">Descarga la versión más reciente de la aplicación.</p>
+        <button class="btn" data-act="update-app" type="button">Actualizar</button>
+      </section>
+      <section class="card">
+        <h2>Borrar caché</h2>
+        <p class="sub">Limpia los archivos temporales. Sus inspecciones y su sesión se conservan.</p>
+        <button class="btn danger" data-act="clear-cache" type="button">Borrar caché</button>
+      </section>
       ${shouldOfferInstall() && !isStandalone() ? `<section class="card"><button class="btn soft" data-act="install-app" type="button">Instalar en el celular</button></section>` : ""}
     </div>
     ${optionsFab()}
@@ -958,6 +966,46 @@ async function shareImg() {
   } catch { /* cancelado */ }
 }
 
+async function reloadApp() {
+  collectDraft();
+  store.setDraft(state.draft);
+  await store.whenSaved();
+  location.reload();
+}
+
+async function updateApp(btn) {
+  if (navigator.onLine === false) {
+    showAlert("Actualizar", "Necesita internet para actualizar la app.");
+    return;
+  }
+  if (btn) btn.textContent = "Actualizando…";
+  try {
+    await applyUpdate();
+    await reloadApp();
+  } catch {
+    if (btn) btn.textContent = "Actualizar";
+    showAlert("Actualizar", "No se pudo actualizar. Revise su conexión.");
+  }
+}
+
+async function clearCache() {
+  if (navigator.onLine === false) {
+    showAlert("Caché", "Necesita internet para borrar la caché y volver a descargar la app.");
+    return;
+  }
+  try {
+    const probe = await fetch("./index.html", { cache: "no-store" });
+    if (!probe.ok) throw new Error("sin_red");
+    const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
+    await Promise.all(regs.map((reg) => reg.unregister()));
+    const keys = await caches.keys();
+    await Promise.all(keys.map((key) => caches.delete(key)));
+    await reloadApp();
+  } catch {
+    showAlert("Caché", "No se pudo borrar la caché. Revise su conexión.");
+  }
+}
+
 async function syncNow() {
   state.sending += 1;
   if (state.view === "form") formView();
@@ -1052,7 +1100,7 @@ async function once(key, btn, job) {
   }
 }
 
-function onClick(ev) {
+async function onClick(ev) {
   const btn = ev.target.closest("[data-act]");
   const labelFor = ev.target.closest("label")?.htmlFor;
   closeSelects(ev.target.closest(".cselect") || (labelFor ? document.getElementById(labelFor)?.closest(".cselect") : null));
@@ -1121,6 +1169,8 @@ function onClick(ev) {
   }
   if (act === "guardar") { guardar(); return; }
   if (act === "sync-now") { syncNow(); return; }
+  if (act === "update-app") { await once(act, btn, () => updateApp(btn)); return; }
+  if (act === "clear-cache") { await once(act, btn, clearCache); return; }
   if (act === "install-app") { runInstallPrompt(); return; }
   if (act === "make-img") { once("img", btn, makeFormImage); return; }
   if (act === "record-img") { once("img", btn, () => openRecordImage(btn.dataset.id)); return; }

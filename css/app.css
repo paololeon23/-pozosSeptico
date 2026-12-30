@@ -75,9 +75,9 @@ input:focus, textarea:focus, select:focus { border-color: var(--navy); box-shado
   padding: 12px var(--pad) calc(92px + var(--safe-b));
   overscroll-behavior: contain;
 }
-#form-scroll { padding-bottom: calc(86px + var(--safe-b)); }
+#form-scroll { padding-bottom: calc(12px + var(--safe-b)); }
 #form-scroll > .card:last-child { margin-bottom: 0; }
-#form-scroll > .card:last-child > .field:last-child { margin-bottom: 0; }
+#form-scroll > .card:last-child > .btn { margin-top: 4px; width: calc(100% - 68px); }
 .keyboard-open { --safe-b: 0px; }
 .keyboard-open .fab-wrap, .keyboard-open .footer { display: none; }
 .keyboard-open #form-scroll { padding-bottom: 16px; }
