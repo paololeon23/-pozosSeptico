@@ -39,21 +39,28 @@ export function prioridadDe(nivel) {
   return "BAJA";
 }
 
-export function calcular(capacidad, volumenRaw) {
+export function parsePorcentaje(raw) {
+  const text = String(raw ?? "").trim().replace("%", "").replace(",", ".");
+  if (!text) return null;
+  const n = Number(text);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function calcular(capacidad, porcentajeRaw) {
   const cap = Number(capacidad);
-  const vol = parseNumero(volumenRaw);
-  if (!Number.isFinite(cap) || cap <= 0 || vol == null) {
+  const pct = parsePorcentaje(porcentajeRaw);
+  if (!Number.isFinite(cap) || cap <= 0 || pct == null) {
     return {
       ok: false,
-      volumen: vol,
-      porcentaje: null,
+      volumen: null,
+      porcentaje: pct,
       nivel: "",
       prioridad: "",
       disponible: null,
     };
   }
-  const volumen = Math.max(0, vol);
-  const porcentaje = volumen / cap;
+  const porcentaje = Math.max(0, pct) / 100;
+  const volumen = cap * porcentaje;
   const nivel = nivelDe(porcentaje);
   return {
     ok: true,

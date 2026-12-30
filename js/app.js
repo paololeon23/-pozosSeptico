@@ -9,7 +9,7 @@ import {
   nowParts,
   uuid,
 } from "./config.js";
-import { calcular, claseNivel, clasePrioridad, formatM3, formatPct, parseNumero } from "./calc.js";
+import { calcular, claseNivel, clasePrioridad, formatM3, formatPct, parsePorcentaje } from "./calc.js";
 import { login, changePassword, checkNewPassword, rememberAccount } from "./auth.js";
 import { bindAppHeight, bindFieldLock, isFieldDevice, preventBounce } from "./device.js";
 import { store } from "./store.js";
@@ -93,7 +93,7 @@ function emptyDraft(bano = null) {
     capacidad: bano?.capacidad ?? "",
     tipo: bano?.tipo || "",
     ubicacion: bano?.ubicacion || "",
-    volumen: "",
+    porcentaje: "",
     observaciones: "",
   };
 }
@@ -439,15 +439,15 @@ function banoSelect(d) {
 function calcView(calc) {
   if (!calc.ok) {
     return `<div class="calc-grid" id="calc-box">
+      <div class="calc"><span>Volumen acumulado estimado (m³)</span><b>—</b></div>
       <div class="calc"><span>Nivel de llenado</span><b>—</b></div>
-      <div class="calc"><span>Porcentaje de llenado (%)</span><b>—</b></div>
       <div class="calc"><span>Prioridad de succión</span><b>—</b></div>
       <div class="calc"><span>Capacidad disponible (m3)</span><b>—</b></div>
     </div>`;
   }
   return `<div class="calc-grid" id="calc-box">
+    <div class="calc"><span>Volumen acumulado estimado (m³)</span><b>${esc(formatM3(calc.volumen))}</b></div>
     <div class="calc ${claseNivel(calc.nivel)}"><span>Nivel de llenado</span><b>${esc(calc.nivel)}</b></div>
-    <div class="calc"><span>Porcentaje de llenado (%)</span><b>${esc(formatPct(calc.porcentaje))}</b></div>
     <div class="calc ${clasePrioridad(calc.prioridad)}"><span>Prioridad de succión</span><b>${esc(calc.prioridad)}</b></div>
     <div class="calc"><span>Capacidad disponible (m3)</span><b>${esc(formatM3(calc.disponible))}</b></div>
     <div class="calc wide"><span>Llenado</span><div class="bar ${claseNivel(calc.nivel)}"><i style="width:${Math.max(0, Math.min(100, Math.round(calc.porcentaje * 100)))}%"></i></div></div>
@@ -467,7 +467,7 @@ function formView() {
   if (!session()) { loginView(); return; }
   state.view = "form";
   const d = state.draft;
-  const calc = calcular(d.capacidad, d.volumen);
+  const calc = calcular(d.capacidad, d.porcentaje);
   render(`<div class="shell">
     ${appBar({ title: "Inspección de pozos", sub: personName(session()) || "SUCCION-BANOS", back: "go-history" })}
     <div class="scroll" id="form-scroll">
@@ -488,10 +488,10 @@ function formView() {
       </section>
       <div class="section-banner">INSPECCIÓN</div>
       <section class="card">
-        <div class="field" id="vol-field">
-          <label for="volumen">Volumen acumulado estimado (m³)</label>
-          <input id="volumen" inputmode="decimal" placeholder="Ej. 1.5" value="${esc(d.volumen)}" />
-          <p class="hint">Ingrese el volumen en m³. El cálculo se actualiza al escribir.</p>
+        <div class="field" id="pct-field">
+          <label for="porcentaje">Porcentaje de llenado (%)</label>
+          <input id="porcentaje" inputmode="decimal" placeholder="Ej. 70" value="${esc(d.porcentaje)}" />
+          <p class="hint">Ingrese el llenado en porcentaje. El cálculo se actualiza al escribir.</p>
         </div>
         ${calcView(calc)}
         <div class="field">
@@ -510,18 +510,18 @@ function formView() {
 }
 
 function bindFormInputs() {
-  const vol = document.getElementById("volumen");
+  const pct = document.getElementById("porcentaje");
   const obs = document.getElementById("obs");
   const refresh = () => {
-    state.draft.volumen = vol?.value || "";
+    state.draft.porcentaje = pct?.value || "";
     state.draft.observaciones = obs?.value || "";
     store.setDraft(state.draft);
-    const calc = calcular(state.draft.capacidad, state.draft.volumen);
-    if (calc.ok) document.getElementById("vol-field")?.classList.remove("bad");
+    const calc = calcular(state.draft.capacidad, state.draft.porcentaje);
+    if (calc.ok) document.getElementById("pct-field")?.classList.remove("bad");
     const box = document.getElementById("calc-box");
     if (box) box.outerHTML = calcView(calc);
   };
-  vol?.addEventListener("input", refresh);
+  pct?.addEventListener("input", refresh);
   obs?.addEventListener("input", () => {
     state.draft.observaciones = obs.value;
     store.setDraft(state.draft);
@@ -581,7 +581,7 @@ function historyItem(row, pendingLabel) {
     <div class="list-item">
       <div>
         <b>${esc(p.codigo || "")}</b>
-        <span>${esc(p.fundo || fundoDeEtapa(p.etapa)?.nombre || "")}${p.fundo || p.etapa ? " · " : ""}${esc(formatFechaEs(p.fecha_local || p.fecha_inspeccion))} · ${esc(formatM3(p.volumen))} m³ · ${esc(p.nivel || "")} · ${esc(p.prioridad || "")}</span>
+        <span>${esc(p.fundo || fundoDeEtapa(p.etapa)?.nombre || "")}${p.fundo || p.etapa ? " · " : ""}${esc(formatFechaEs(p.fecha_local || p.fecha_inspeccion))} · ${esc(formatPct(p.porcentaje))} · ${esc(p.nivel || "")} · ${esc(p.prioridad || "")}</span>
       </div>
       ${pending === true || pending === false ? `<i class="tag ${pending ? "wait" : "ok"}">${pending ? "Pendiente" : "Enviado"}</i>` : `<i class="tag ok">Guardado</i>`}
     </div>
@@ -764,9 +764,9 @@ function setupView() {
 }
 
 function collectDraft() {
-  const vol = document.getElementById("volumen");
+  const pct = document.getElementById("porcentaje");
   const obs = document.getElementById("obs");
-  if (vol) state.draft.volumen = vol.value;
+  if (pct) state.draft.porcentaje = pct.value;
   if (obs) state.draft.observaciones = obs.value;
   return state.draft;
 }
@@ -804,7 +804,7 @@ function pickFundo(id) {
   const keepBano = (fundoDeEtapa(state.draft.etapa)?.id || state.draft.fundo) === fundo.id && state.draft.codigo;
   state.draft = keepBano
     ? { ...withFundo(state.draft), fundo: fundo.id, etapa: fundo.etapa }
-    : { ...emptyDraft(), fundo: fundo.id, etapa: fundo.etapa, volumen: state.draft.volumen, observaciones: state.draft.observaciones };
+    : { ...emptyDraft(), fundo: fundo.id, etapa: fundo.etapa, porcentaje: state.draft.porcentaje, observaciones: state.draft.observaciones };
   store.setDraft(state.draft);
   document.getElementById("f-fundo")?.classList.remove("bad");
   formView();
@@ -816,8 +816,8 @@ function pickBano(n) {
   collectDraft();
   const same = Number(state.draft.n) === Number(bano.n);
   state.draft = same
-    ? { ...emptyDraft(bano), volumen: state.draft.volumen, observaciones: state.draft.observaciones }
-    : { ...emptyDraft(bano), volumen: state.draft.volumen, observaciones: "" };
+    ? { ...emptyDraft(bano), porcentaje: state.draft.porcentaje, observaciones: state.draft.observaciones }
+    : { ...emptyDraft(bano), porcentaje: state.draft.porcentaje, observaciones: "" };
   store.setDraft(state.draft);
   document.getElementById("f-bano")?.classList.remove("bad");
   formView();
@@ -836,16 +836,16 @@ async function guardar() {
     showToast("Seleccione el código de baño");
     return;
   }
-  const calc = calcular(d.capacidad, d.volumen);
-  const field = document.getElementById("vol-field");
+  const calc = calcular(d.capacidad, d.porcentaje);
+  const field = document.getElementById("pct-field");
   if (!calc.ok) {
     field?.classList.add("bad");
-    showToast("Ingrese el volumen acumulado");
+    showToast("Ingrese el porcentaje de llenado");
     return;
   }
-  if (parseNumero(d.volumen) < 0) {
+  if (parsePorcentaje(d.porcentaje) < 0) {
     field?.classList.add("bad");
-    showToast("El volumen no puede ser negativo");
+    showToast("El porcentaje no puede ser negativo");
     return;
   }
   const payload = payloadFromDraft(d, calc);
@@ -915,10 +915,10 @@ async function makeFormImage() {
     showToast("Seleccione el código de baño");
     return;
   }
-  const calc = calcular(d.capacidad, d.volumen);
+  const calc = calcular(d.capacidad, d.porcentaje);
   if (!calc.ok) {
-    document.getElementById("vol-field")?.classList.add("bad");
-    showToast("Ingrese el volumen acumulado");
+    document.getElementById("pct-field")?.classList.add("bad");
+    showToast("Ingrese el porcentaje de llenado");
     return;
   }
   const payload = payloadFromDraft(d, calc);

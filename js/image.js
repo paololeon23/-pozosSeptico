@@ -151,13 +151,13 @@ export async function buildInspeccionImage(p = {}) {
   y = row(ctx, "FUNDO", p.fundo || p.etapa, y, W - PAD * 2);
   y = row(ctx, "TIPO", p.tipo, y, W - PAD * 2);
   y = row(ctx, "CAPACIDAD (m3)", `${formatM3(p.capacidad)} m³`, y, W - PAD * 2);
-  y = row(ctx, "VOLUMEN ACUMULADO ESTIMADO (m³)", `${formatM3(p.volumen)} m³`, y, W - PAD * 2);
+  y = row(ctx, "PORCENTAJE DE LLENADO (%)", formatPct(p.porcentaje), y, W - PAD * 2);
 
   const gap = 20;
   const colW = (W - PAD * 2 - gap) / 2;
   const boxH = 112;
   box(ctx, "NIVEL DE LLENADO", p.nivel, claseNivel(p.nivel), PAD, y, colW, boxH);
-  box(ctx, "PORCENTAJE DE LLENADO (%)", formatPct(p.porcentaje), "", PAD + colW + gap, y, colW, boxH);
+  box(ctx, "VOLUMEN ACUMULADO ESTIMADO (m³)", `${formatM3(p.volumen)} m³`, "", PAD + colW + gap, y, colW, boxH);
   y += boxH + gap;
   box(ctx, "PRIORIDAD DE SUCCIÓN", p.prioridad, clasePrioridad(p.prioridad), PAD, y, colW, boxH);
   box(ctx, "CAPACIDAD DISPONIBLE (m3)", formatM3(p.disponible), "", PAD + colW + gap, y, colW, boxH);

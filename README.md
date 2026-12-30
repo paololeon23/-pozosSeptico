@@ -23,15 +23,15 @@ Vienen del Excel **Succión de baños.xlsx**:
 
 El inspector escribe:
 
-- Volumen acumulado estimado (m³)
+- Porcentaje de llenado (%)
 - Observaciones
 
 La **Fecha de inspección** se guarda sola. No aparece como campo.
 
-Al escribir el volumen se calcula en vivo, con las mismas reglas y colores del Excel:
+Al escribir el porcentaje se calcula en vivo, con las mismas reglas y colores del Excel:
 
+- Volumen acumulado estimado (m³)
 - Nivel de llenado (`VACIO`, `BAJO`, `MEDIO`, `POR LLENAR`, `CASI LLENO`, `LLENO`)
-- Porcentaje de llenado (%)
 - Prioridad de succión (`BAJA`, `MEDIA`, `ALTA`)
 - Capacidad disponible (m3)
 
