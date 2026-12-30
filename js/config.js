@@ -1,5 +1,5 @@
-export const APP_VERSION = "1.1.13";
-export const CACHE_NAME = "pozos-qb-v18";
+export const APP_VERSION = "1.1.14";
+export const CACHE_NAME = "pozos-qb-v19";
 export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3Pe0rbvy4KXIWkjlDd5VnbixTBPc8QB05GZrEYCmMxem4YxB9yyjL8lrKm6a8rWYPfA/exec";
 export const APP_NAME = "Inspección de pozos sépticos";
 export const FORM_CODE = "SUCCION-BANOS";

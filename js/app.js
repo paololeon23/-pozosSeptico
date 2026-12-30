@@ -55,6 +55,7 @@ const state = {
   imgFile: null,
   histPage: 1,
   query: emptyQuery(),
+  cal: null,
 };
 
 function emptyQuery() {
@@ -667,16 +668,90 @@ function historyView() {
         <div class="field">${queryFundoSelect(q)}</div>
         <div class="field">${queryBanoSelect(q)}</div>
         <div class="row2 date-row">
-          <div class="field"><label for="q-desde">Desde</label><input id="q-desde" type="date" value="${esc(q.desde)}" /></div>
-          <div class="field"><label for="q-hasta">Hasta</label><input id="q-hasta" type="date" value="${esc(q.hasta)}" /></div>
+          ${dateField("desde", "Desde", q.desde)}
+          ${dateField("hasta", "Hasta", q.hasta)}
         </div>
         <button class="btn" data-act="buscar-guardados" type="button">${q.loading ? "Buscando…" : "Buscar"}</button>
         ${queryResultsHtml() ? `<div class="query-results">${queryResultsHtml()}</div>` : ""}
       </section>
     </div>
     ${optionsFab()}
+    ${calendarHtml()}
   </div>`);
   preventBounce(document.querySelector(".scroll"));
+}
+
+function dateField(id, label, value) {
+  const text = value ? formatFechaEs(value) : "Elegir fecha";
+  return `<div class="field">
+    <label for="q-${id}">${label}</label>
+    <button class="date-btn${value ? "" : " is-empty"}" id="q-${id}-btn" data-act="open-date" data-field="${id}" type="button">${esc(text)}</button>
+    <input type="hidden" id="q-${id}" value="${esc(value)}" />
+  </div>`;
+}
+
+function isoDate(year, month, day) {
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function openDatePicker(field) {
+  collectQueryDates();
+  const current = field === "hasta" ? state.query.hasta : state.query.desde;
+  const base = /^\d{4}-\d{2}-\d{2}$/.test(current) ? current : nowParts().fecha;
+  state.cal = {
+    field: field === "hasta" ? "hasta" : "desde",
+    year: Number(base.slice(0, 4)),
+    month: Number(base.slice(5, 7)) - 1,
+  };
+  historyView();
+}
+
+function shiftCalendar(delta) {
+  if (!state.cal) return;
+  const next = new Date(state.cal.year, state.cal.month + delta, 1);
+  state.cal.year = next.getFullYear();
+  state.cal.month = next.getMonth();
+  historyView();
+}
+
+function pickCalendarDay(iso) {
+  if (!state.cal || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+  if (state.cal.field === "hasta") state.query.hasta = iso;
+  else state.query.desde = iso;
+  state.cal = null;
+  historyView();
+}
+
+function calendarHtml() {
+  if (!state.cal) return "";
+  const { field, year, month } = state.cal;
+  const selected = field === "hasta" ? state.query.hasta : state.query.desde;
+  const today = nowParts().fecha;
+  const start = (new Date(year, month, 1).getDay() + 6) % 7;
+  const total = new Date(year, month + 1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < start; i += 1) cells.push(`<span class="cal-empty"></span>`);
+  for (let day = 1; day <= total; day += 1) {
+    const iso = isoDate(year, month, day);
+    const cls = ["cal-day", iso === selected ? "on" : "", iso === today ? "today" : ""].filter(Boolean).join(" ");
+    cells.push(`<button class="${cls}" data-act="cal-day" data-val="${iso}" type="button">${day}</button>`);
+  }
+  return `<div class="modal-back cal-back" data-act="cal-close">
+    <div class="modal cal-modal" data-act="stay">
+      <div class="cal-head">
+        <button class="cal-nav" data-act="cal-prev" type="button" aria-label="Mes anterior">‹</button>
+        <b>${esc(MESES_LARGO[month])} ${year}</b>
+        <button class="cal-nav" data-act="cal-next" type="button" aria-label="Mes siguiente">›</button>
+      </div>
+      <p class="cal-for">${field === "hasta" ? "Hasta" : "Desde"}</p>
+      <div class="cal-week"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="cal-grid">${cells.join("")}</div>
+      <div class="cal-actions">
+        <button class="btn soft" data-act="cal-clear" type="button">Borrar</button>
+        <button class="btn" data-act="cal-today" type="button">Hoy</button>
+      </div>
+    </div>
+  </div>`;
 }
 
 function collectQueryDates() {
@@ -1138,6 +1213,19 @@ async function onClick(ev) {
   if (act === "set-bano") { pickBano(btn.dataset.val); return; }
   if (act === "set-q-fundo") { pickQueryFundo(btn.dataset.val); return; }
   if (act === "set-q-bano") { pickQueryBano(btn.dataset.val); return; }
+  if (act === "open-date") { openDatePicker(btn.dataset.field); return; }
+  if (act === "cal-prev") { shiftCalendar(-1); return; }
+  if (act === "cal-next") { shiftCalendar(1); return; }
+  if (act === "cal-day") { pickCalendarDay(btn.dataset.val); return; }
+  if (act === "cal-today") { pickCalendarDay(nowParts().fecha); return; }
+  if (act === "cal-clear") {
+    if (state.cal?.field === "hasta") state.query.hasta = "";
+    else state.query.desde = "";
+    state.cal = null;
+    historyView();
+    return;
+  }
+  if (act === "cal-close") { state.cal = null; historyView(); return; }
   if (act === "hist-page") {
     state.histPage = Math.max(1, state.histPage + Number(btn.dataset.val || 0));
     historyView();
