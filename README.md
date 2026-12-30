@@ -10,7 +10,7 @@ Igual que las otras apps:
 - Primera vez: la contraseña es el DNI y la app pide crear una nueva
 - Solo entran los DNI que estén en la hoja `ACCESO-POZOS`
 
-El primer ingreso necesita internet y la URL de Apps Script. Después la sesión queda en el celular: puede abrir la app, inspeccionar y volver a entrar sin señal.
+El primer ingreso necesita internet. Después la sesión queda en el celular: puede abrir la app, inspeccionar y volver a entrar sin señal.
 
 ## Qué se carga y qué se escribe
 
@@ -55,7 +55,7 @@ En local: Live Server en `http://127.0.0.1:5500`. No abra `index.html` con doble
 4. En `ACCESO-POZOS` escriba el DNI y el nombre de cada inspector. Deje `PASSWORD_HASH` vacío.
 5. Implementar → Nueva implementación → Aplicación web  
    Ejecutar como: **tú** · Acceso: **Cualquier persona**
-6. Pegue la URL `/exec` en el primer ingreso o en **Ajustes** de la app.
+6. La URL `/exec` ya queda en `data/config.json`.
 
 Quedan dos hojas:
 

@@ -317,7 +317,6 @@ function authForm(kind, fields, label) {
 function loginView() {
   state.view = "login";
   const first = state.firstLogin;
-  const url = store.getScriptUrl();
   let body;
   if (first) {
     const known = first.nombre || findPerson(first.dni)?.nombre || "";
@@ -327,11 +326,6 @@ function loginView() {
       <button class="auth-link" data-act="cancel-first" type="button">Volver</button>`;
   } else {
     body = `<p>Ingrese con su DNI y contraseña. La primera vez, su contraseña es su DNI. Después entra sin internet.</p>
-      ${!url ? `<div class="field">
-        <label for="script-url-login">URL de Apps Script</label>
-        <input id="script-url-login" placeholder="https://script.google.com/macros/s/…/exec" />
-        <p class="hint">El primer ingreso necesita esta URL y señal.</p>
-      </div>` : ""}
       ${authForm("login", dniInput() + passInput("pass-login", "Contraseña", "current-password"), "Entrar")}`;
   }
   render(`<section class="login-screen">
@@ -740,7 +734,7 @@ async function buscarGuardados() {
   if (!result?.ok) {
     q.rows = [];
     q.error = result?.error === "sin_url"
-      ? "Pegue la URL de Apps Script en Ajustes para consultar."
+      ? "No hay conexión con Google Sheets."
       : result?.error === "sin_red"
         ? "Sin internet. La consulta necesita señal."
         : (result?.error || "No se pudo consultar.");
@@ -754,21 +748,13 @@ async function buscarGuardados() {
 function setupView() {
   if (!session()) { loginView(); return; }
   state.view = "setup";
-  const url = store.getScriptUrl();
   render(`<div class="shell">
     ${appBar({ title: "Ajustes", sub: `Versión ${APP_VERSION}`, back: "to-form" })}
     <div class="scroll">
       <section class="card">
         <h2>Envío a Google Sheets</h2>
         <p class="sub">Se guarda en el celular y se sube solo cuando hay señal.</p>
-        <div class="field">
-          <label for="script-url">URL de Apps Script</label>
-          <input id="script-url" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(url)}" />
-        </div>
-        <p class="setup-url">${url ? "Lista para sincronizar." : "Pegue la URL /exec para enviar."}</p>
-        <button class="btn" data-act="save-url" type="button">Guardar URL</button>
-        <div style="height:8px"></div>
-        <button class="btn ghost" data-act="sync-now" type="button">Enviar pendientes</button>
+        <button class="btn" data-act="sync-now" type="button">Enviar pendientes</button>
       </section>
       ${shouldOfferInstall() && !isStandalone() ? `<section class="card"><button class="btn soft" data-act="install-app" type="button">Instalar en el celular</button></section>` : ""}
     </div>
@@ -961,18 +947,6 @@ async function shareImg() {
   } catch { /* cancelado */ }
 }
 
-async function saveUrl() {
-  const input = document.getElementById("script-url");
-  const url = String(input?.value || "").trim();
-  store.setScriptUrl(url);
-  showToast(url ? "URL guardada" : "URL vacía");
-  if (url) {
-    warmServer();
-    await flushNow();
-    if (state.view === "setup") setupView();
-  }
-}
-
 async function syncNow() {
   state.sending += 1;
   if (state.view === "form") formView();
@@ -1015,10 +989,6 @@ async function submitAuth(form) {
   const next = val("new-pass");
   const name = val("name-login").toUpperCase();
   authError("");
-  if (kind === "login") {
-    const urlInput = val("script-url-login");
-    if (urlInput) store.setScriptUrl(urlInput);
-  }
   if (!isSesionDni(dni)) { authError("Escriba un DNI de 8 números."); return; }
   state.authDni = dni;
 
@@ -1139,7 +1109,6 @@ function onClick(ev) {
     return;
   }
   if (act === "guardar") { guardar(); return; }
-  if (act === "save-url") { saveUrl(); return; }
   if (act === "sync-now") { syncNow(); return; }
   if (act === "install-app") { runInstallPrompt(); return; }
   if (act === "make-img") { once("img", btn, makeFormImage); return; }
@@ -1187,9 +1156,8 @@ async function boot() {
   state.cfg = cfg;
   state.banos = Array.isArray(banos) ? banos : [];
   state.people = mapCatalog(catalog);
-  if (!store.getScriptUrl() && (cfg.appsScriptUrl || APPS_SCRIPT_URL)) {
-    store.setScriptUrl(cfg.appsScriptUrl || APPS_SCRIPT_URL);
-  }
+  const scriptUrl = cfg.appsScriptUrl || APPS_SCRIPT_URL;
+  if (scriptUrl) store.setScriptUrl(scriptUrl);
   document.addEventListener("click", onClick);
   document.addEventListener("input", onInput);
   document.getElementById("app").addEventListener("submit", onSubmit);

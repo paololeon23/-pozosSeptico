@@ -8,7 +8,7 @@
  * 4) Implementar → Nueva implementación → Aplicación web
  *    - Ejecutar como: Yo
  *    - Quién tiene acceso: Cualquier persona
- * 5) Copie la URL …/exec en la app (Ajustes) o en data/config.json
+ * 5) Copie la URL …/exec en data/config.json
  *
  * HOJAS
  *  MATRIZ         Cada registro agrega una fila con las columnas del Excel.

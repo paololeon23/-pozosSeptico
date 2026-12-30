@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "timezone": "America/Lima",
   "historyTtlHours": 336,
-  "appsScriptUrl": "",
+  "appsScriptUrl": "https://script.google.com/macros/s/AKfycbx3Pe0rbvy4KXIWkjlDd5VnbixTBPc8QB05GZrEYCmMxem4YxB9yyjL8lrKm6a8rWYPfA/exec",
   "voice": {
     "enabled": false,
     "lang": "es-PE",
