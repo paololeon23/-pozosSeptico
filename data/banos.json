@@ -1,0 +1,346 @@
+[
+  {
+    "n": 1,
+    "codigo": "Baño perimetral 01 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 2,
+    "codigo": "Baño perimetral 02 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 3,
+    "codigo": "Baño perimetral 03 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 4,
+    "codigo": "Baño perimetral 04 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 5,
+    "codigo": "Baño perimetral 05 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 6,
+    "codigo": "Baño perimetral 06 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 7,
+    "codigo": "Baño perimetral 07 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 8,
+    "codigo": "Baño perimetral 08 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 9,
+    "codigo": "Baño perimetral 09 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 10,
+    "codigo": "Baño perimetral 10 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 11,
+    "codigo": "Baño perimetral 11 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 12,
+    "codigo": "Baño perimetral 12 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 13,
+    "codigo": "Baño perimetral 13 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 14,
+    "codigo": "Baño perimetral 14 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 15,
+    "codigo": "Baño perimetral 15 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 16,
+    "codigo": "Baño perimetral 16 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 17,
+    "codigo": "Baño perimetral 17 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 18,
+    "codigo": "Baño perimetral 18 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 19,
+    "codigo": "Baño perimetral 19 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 20,
+    "codigo": "Baño perimetral 20 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 21,
+    "codigo": "Baño perimetral 22-Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 22,
+    "codigo": "Baño perimetral 23-Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 23,
+    "codigo": "Baño perimetral 24 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 24,
+    "codigo": "Baño perimetral 25 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 25,
+    "codigo": "Baño perimetral 26 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 26,
+    "codigo": "Baño perimetral 27 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 27,
+    "codigo": "Baño perimetral 28 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 28,
+    "codigo": "Baño perimetral 29 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 29,
+    "codigo": "Baño perimetral 30 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 30,
+    "codigo": "Baño perimetral 31 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 31,
+    "codigo": "Baño perimetral 32 - Etapa -2",
+    "etapa": "ETAPA 2",
+    "capacidad": 3.0,
+    "tipo": "PERIMETRAL",
+    "ubicacion": ""
+  },
+  {
+    "n": 32,
+    "codigo": "Galpon -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 10.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 33,
+    "codigo": "Comedor 01 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 10.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 34,
+    "codigo": "Comedor 02 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 10.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 35,
+    "codigo": "Comedor 03 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 10.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 36,
+    "codigo": "Comedor 04 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 10.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 37,
+    "codigo": "Comedor 05 -Etapa 1",
+    "etapa": "ETAPA 1",
+    "capacidad": 10.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 38,
+    "codigo": "Comedor 06 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 6.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 39,
+    "codigo": "Comedor 07 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 6.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 40,
+    "codigo": "Comedor 08 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 6.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 41,
+    "codigo": "Comedor 09 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 6.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 42,
+    "codigo": "Comedor 10 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 6.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  },
+  {
+    "n": 43,
+    "codigo": "Comedor 11 - Etapa 2",
+    "etapa": "ETAPA 2",
+    "capacidad": 6.0,
+    "tipo": "COMEDOR",
+    "ubicacion": ""
+  }
+]

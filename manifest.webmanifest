@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Inspección de pozos sépticos",
+  "short_name": "Pozos QB",
+  "description": "Inspección de pozos sépticos y succión de baños. Q Berries. Funciona sin internet.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef1f4",
+  "theme_color": "#122434",
+  "lang": "es-PE",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
