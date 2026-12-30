@@ -25,7 +25,9 @@ html, body {
   margin: 0;
   padding: 0;
   position: fixed;
-  inset: 0;
+  top: var(--vv-offset, 0px);
+  left: 0;
+  right: 0;
   width: 100%;
   height: 100dvh;
   height: var(--app-height);
@@ -76,8 +78,10 @@ input:focus, textarea:focus, select:focus { border-color: var(--navy); box-shado
 #form-scroll { padding-bottom: calc(86px + var(--safe-b)); }
 #form-scroll > .card:last-child { margin-bottom: 0; }
 #form-scroll > .card:last-child > .field:last-child { margin-bottom: 0; }
+.keyboard-open { --safe-b: 0px; }
 .keyboard-open .fab-wrap, .keyboard-open .footer { display: none; }
 .keyboard-open #form-scroll { padding-bottom: 16px; }
+.keyboard-open .scroll { padding-bottom: 16px; }
 
 .appbar {
   padding: calc(10px + var(--safe-t)) 12px 12px;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "pozos-qb-v12";
+const CACHE_NAME = "pozos-qb-v14";
 
 const SHELL = [
   "./",

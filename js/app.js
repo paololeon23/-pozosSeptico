@@ -467,6 +467,7 @@ function formView() {
   if (!session()) { loginView(); return; }
   state.view = "form";
   const d = state.draft;
+  d.porcentaje = soloPorcentaje(d.porcentaje);
   const calc = calcular(d.capacidad, d.porcentaje);
   render(`<div class="shell">
     ${appBar({ title: "Inspección de pozos", sub: personName(session()) || "SUCCION-BANOS", back: "go-history" })}
@@ -490,7 +491,7 @@ function formView() {
       <section class="card">
         <div class="field" id="pct-field">
           <label for="porcentaje">Porcentaje de llenado (%)</label>
-          <input id="porcentaje" inputmode="decimal" placeholder="Ej. 70" value="${esc(d.porcentaje)}" />
+          <input id="porcentaje" inputmode="decimal" autocomplete="off" placeholder="Ej. 70" value="${esc(soloPorcentaje(d.porcentaje))}" />
           <p class="hint">Ingrese el llenado en porcentaje. El cálculo se actualiza al escribir.</p>
         </div>
         ${calcView(calc)}
@@ -509,10 +510,20 @@ function formView() {
   bindFormInputs();
 }
 
+function soloPorcentaje(raw) {
+  const text = String(raw ?? "").replace(/[^\d.,]/g, "");
+  const match = text.match(/^(\d*)([.,]?)(\d*)/);
+  return match ? `${match[1]}${match[2]}${match[3]}` : "";
+}
+
 function bindFormInputs() {
   const pct = document.getElementById("porcentaje");
   const obs = document.getElementById("obs");
   const refresh = () => {
+    if (pct) {
+      const clean = soloPorcentaje(pct.value);
+      if (clean !== pct.value) pct.value = clean;
+    }
     state.draft.porcentaje = pct?.value || "";
     state.draft.observaciones = obs?.value || "";
     store.setDraft(state.draft);
@@ -766,7 +777,7 @@ function setupView() {
 function collectDraft() {
   const pct = document.getElementById("porcentaje");
   const obs = document.getElementById("obs");
-  if (pct) state.draft.porcentaje = pct.value;
+  if (pct) state.draft.porcentaje = soloPorcentaje(pct.value);
   if (obs) state.draft.observaciones = obs.value;
   return state.draft;
 }
