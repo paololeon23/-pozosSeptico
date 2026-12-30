@@ -16,9 +16,13 @@ export function isFieldDevice() {
   return isPhone();
 }
 
+function isTypingField(el) {
+  return !!el?.matches?.("input:not([type=file]):not([type=button]):not([type=submit]):not([readonly]), textarea");
+}
+
 function keepFieldVisible() {
   const el = document.activeElement;
-  if (!el?.matches?.("input:not([type=file]), textarea")) return;
+  if (!isTypingField(el)) return;
   const scroller = el.closest(".scroll");
   if (!scroller) return;
   const pad = 12;
@@ -31,31 +35,33 @@ function keepFieldVisible() {
 export function bindAppHeight() {
   const root = document.documentElement;
   let frame = 0;
+  let pinField = false;
   const apply = () => {
     frame = 0;
     const vv = window.visualViewport;
-    const full = Math.round(window.innerHeight || 0);
+    const full = Math.round(window.innerHeight || document.documentElement.clientHeight || 0);
     const seen = Math.round(vv?.height || full);
     const offset = Math.round(vv?.offsetTop || 0);
-    const typing = !!document.activeElement?.matches?.("input:not([type=file]), textarea");
-    const covered = Math.max(0, full - seen - offset);
-    const keyboard = typing && (vv?.scale || 1) <= 1.01 && (covered > 80 || full - seen > 120);
+    const typing = isTypingField(document.activeElement);
+    const keyboard = typing && (vv?.scale || 1) <= 1.01;
     const h = keyboard ? seen : Math.max(full, seen);
     if (h > 0) root.style.setProperty("--app-height", `${h}px`);
-    root.style.setProperty("--vv-offset", keyboard ? `${offset}px` : "0px");
+    root.style.setProperty("--vv-offset", keyboard ? `${Math.max(0, offset)}px` : "0px");
     root.classList.toggle("keyboard-open", keyboard);
-    if (typing) keepFieldVisible();
+    if (keyboard && pinField) keepFieldVisible();
+    pinField = false;
   };
-  const schedule = () => {
+  const schedule = (reveal) => {
+    if (reveal) pinField = true;
     if (!frame) frame = requestAnimationFrame(apply);
   };
   apply();
-  window.addEventListener("resize", schedule);
-  window.addEventListener("orientationchange", () => setTimeout(schedule, 250));
-  window.visualViewport?.addEventListener("resize", schedule);
-  window.visualViewport?.addEventListener("scroll", schedule);
-  document.addEventListener("focusin", () => setTimeout(schedule, 50));
-  document.addEventListener("focusout", () => setTimeout(schedule, 50));
+  window.addEventListener("resize", () => schedule(false));
+  window.addEventListener("orientationchange", () => setTimeout(() => schedule(true), 250));
+  window.visualViewport?.addEventListener("resize", () => schedule(false));
+  window.visualViewport?.addEventListener("scroll", () => schedule(false));
+  document.addEventListener("focusin", () => setTimeout(() => schedule(true), 50));
+  document.addEventListener("focusout", () => setTimeout(() => schedule(false), 80));
 }
 
 export function bindFieldLock() {
